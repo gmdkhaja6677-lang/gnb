@@ -1,0 +1,6 @@
+{
+  "name": "GNB Unique Travels",
+  "description": "Bus ticket booking platform for GNB Unique Travels operating daily luxury 2+1 AC sleeper buses between Raichur and Bangalore with interactive RedBus-style seat selection, Razorpay payment gateway, and Gemini AI travel assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
