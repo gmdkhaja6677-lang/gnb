@@ -351,6 +351,15 @@ export const PassengerForm: React.FC<PassengerFormProps> = ({
           <span className="text-sm font-semibold">₹{gst.toLocaleString('en-IN')}</span>
         </div>
 
+        {/* Refund Policy Guarantee Badge */}
+        <div className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-3 flex items-start space-x-2.5 text-xs text-slate-300">
+          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="leading-snug">
+            <span className="text-white font-bold">100% Refund Guarantee: </span>
+            <span className="text-slate-300">Full refund if cancelled up to 1 hour before scheduled departure. Refund credited within a 24-hour cycle. Cancellations within 1 hour not accepted.</span>
+          </div>
+        </div>
+
         <div className="flex items-center justify-between pt-2">
           <div>
             <p className="text-xs text-cyan-400 font-bold uppercase tracking-wider">Final Payable Amount</p>

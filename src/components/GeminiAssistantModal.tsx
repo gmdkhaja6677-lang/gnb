@@ -22,11 +22,11 @@ interface GeminiAssistantModalProps {
 }
 
 const PRESET_QUESTIONS = [
+  'What is the cancellation and refund policy?',
   'What are the bus timings from Raichur & Bangalore?',
   'Where are the pickup points in Mantralayam & Adoni?',
   'What are the drop points in Bangalore?',
   'What is the ticket price and amenities on the bus?',
-  'Tell me about Mantralayam Raghavendra Swamy Temple travel.',
 ];
 
 export const GeminiAssistantModal: React.FC<GeminiAssistantModalProps> = ({

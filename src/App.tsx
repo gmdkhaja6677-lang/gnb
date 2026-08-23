@@ -105,14 +105,43 @@ export default function App() {
     }
   }, [bookings]);
 
-  // Re-generate seats and default stops when trip or date changes
+  // Notification toast for cancellations or errors
+  const [toastMessage, setToastMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const showToast = (text: string, type: 'success' | 'error' = 'success') => {
+    setToastMessage({ type, text });
+    setTimeout(() => {
+      setToastMessage((prev) => (prev?.text === text ? null : prev));
+    }, 5000);
+  };
+
+  // Re-generate seats and default stops when trip, date, or bookings change
   useEffect(() => {
-    setSeats(generateInitialSeats(currentTrip.id, travelDate));
+    const baseSeats = generateInitialSeats(currentTrip.id, travelDate);
+    // Mark seats booked by user's confirmed bookings for this trip & date
+    const bookedSeatNumbers = new Set<string>();
+    bookings
+      .filter((b) => b.tripId === currentTrip.id && b.travelDate === travelDate && b.status === 'CONFIRMED')
+      .forEach((b) => {
+        b.passengers.forEach((p) => bookedSeatNumbers.add(p.seatNumber));
+      });
+
+    const updatedSeats = baseSeats.map((s) => {
+      if (bookedSeatNumbers.has(s.number)) {
+        return {
+          ...s,
+          status: 'booked_male' as const,
+        };
+      }
+      return s;
+    });
+
+    setSeats(updatedSeats);
     setSelectedSeatIds([]);
     setPassengers([]);
     setSelectedPickup(currentPickups[0]);
     setSelectedDrop(currentDrops[currentDrops.length - 1]);
-  }, [currentTrip.id, travelDate]);
+  }, [currentTrip.id, travelDate, bookings]);
 
   // Seat toggle handler
   const handleSeatToggle = (seat: Seat) => {
@@ -122,7 +151,7 @@ export default function App() {
       setPassengers((prev) => prev.filter((p) => p.seatId !== seat.id));
     } else {
       if (selectedSeatIds.length >= 6) {
-        alert('You can select a maximum of 6 berths per booking.');
+        showToast('You can select a maximum of 6 berths per booking.', 'error');
         return;
       }
       // Add seat
@@ -206,16 +235,20 @@ export default function App() {
 
     setBookings((prev) => [newBooking, ...prev]);
     setActiveTicket(newBooking);
+    showToast(`Booking ${pnr} confirmed successfully!`, 'success');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCancelBooking = (pnrToCancel: string) => {
+    const targetBooking = bookings.find((b) => b.pnr === pnrToCancel);
     setBookings((prev) =>
       prev.map((b) => (b.pnr === pnrToCancel ? { ...b, status: 'CANCELLED' } : b))
     );
     if (activeTicket?.pnr === pnrToCancel) {
       setActiveTicket((prev) => (prev ? { ...prev, status: 'CANCELLED' } : null));
     }
+    const refundAmt = targetBooking ? targetBooking.totalFare : 0;
+    showToast(`Booking ${pnrToCancel} cancelled. Full refund of ₹${refundAmt.toLocaleString('en-IN')} initiated (credited within 24hr cycle).`, 'success');
   };
 
   const handleBookAnother = () => {
@@ -444,6 +477,35 @@ export default function App() {
 
       {/* Floating Gemini AI Chat Button */}
       <FloatingAiButton onClick={() => setShowAiModal(true)} />
+
+      {/* Floating Global Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-bounce-in max-w-md w-full px-4 pointer-events-none">
+          <div
+            className={`pointer-events-auto p-4 rounded-2xl shadow-2xl border flex items-center justify-between gap-3 ${
+              toastMessage.type === 'success'
+                ? 'bg-emerald-900/95 text-emerald-50 border-emerald-500/50 backdrop-blur-md'
+                : 'bg-rose-900/95 text-rose-50 border-rose-500/50 backdrop-blur-md'
+            }`}
+          >
+            <div className="flex items-center space-x-2.5">
+              {toastMessage.type === 'success' ? (
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              ) : (
+                <RotateCcw className="w-5 h-5 text-rose-400 shrink-0" />
+              )}
+              <p className="text-xs font-semibold leading-relaxed">{toastMessage.text}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setToastMessage(null)}
+              className="text-xs text-white/70 hover:text-white px-2 py-1 rounded-lg bg-white/10 shrink-0 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Comprehensive Footer */}
       <Footer

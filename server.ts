@@ -86,9 +86,15 @@ Route & Schedule (Up & Down Daily):
 Bus Amenities:
 - BharatBenz AC 2+1 Sleeper, individual fast charging ports (Type-A & Type-C), LED reading lights, clean fleece blankets & pillows, mineral water bottle, emergency SOS, and live GPS tracking.
 
+Cancellation & Refund Policy:
+- Cancellation accepted up to 1 hour before scheduled departure with 100% full refund (0% cancellation fee).
+- Refund Amount Credit: Refund amount is credited within a 24-hour cycle to the original payment source (UPI/Bank/Card).
+- Cancellations requested within 1 hour of departure or post-departure are strictly non-refundable and not accepted.
+
 Instructions for Answers:
 - Be warm, courteous, professional, and clear.
 - Highlight the exact pickup and drop points with their exact timings from the operator schedule.
+- Clearly explain the cancellation policy (100% refund if cancelled before 1 hr, credited within 24 hours).
 - Always offer the official helpline (+91 9441226951) for instant booking assistance or enquiries.
 `;
 

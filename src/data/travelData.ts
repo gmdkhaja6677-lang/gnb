@@ -1,5 +1,109 @@
 import { BusTrip, RouteStop, Seat } from '../types';
 
+export const CANCELLATION_REFUND_POLICY = {
+  rule: 'Cancellation is accepted up to 1 hour prior to scheduled bus departure with 100% full refund.',
+  cutoffHours: 1,
+  refundPercentage: 100,
+  settlementCycle: 'Refund amount is credited within 24 hours to the original payment source (UPI/Bank/Card).',
+  lateCancellationRule: 'Cancellations within 1 hour of departure or post-departure are strictly non-refundable and not accepted.',
+  supportPhone: '9441226951',
+};
+
+export interface CancellationEligibility {
+  canCancel: boolean;
+  refundPercentage: number;
+  refundAmount: number;
+  reason: string;
+  hoursRemaining: number;
+  departureDateTime: Date;
+  isPast: boolean;
+  statusBadge: string;
+}
+
+export function evaluateCancellationEligibility(
+  travelDateStr: string,
+  pickupTimeStr?: string,
+  totalFare: number = 1200
+): CancellationEligibility {
+  const now = new Date();
+  let hours = 22;
+  let minutes = 0;
+
+  if (pickupTimeStr) {
+    const cleanTime = pickupTimeStr.split(' ')[0];
+    const match = cleanTime.match(/^(\d{1,2}):(\d{2})/);
+    if (match) {
+      hours = parseInt(match[1], 10);
+      minutes = parseInt(match[2], 10);
+      if (pickupTimeStr.toLowerCase().includes('pm') && hours < 12) {
+        hours += 12;
+      } else if (pickupTimeStr.toLowerCase().includes('am') && hours === 12) {
+        hours = 0;
+      }
+    }
+  }
+
+  let departureDateTime = new Date();
+  try {
+    const parts = travelDateStr.split('-');
+    if (parts.length === 3) {
+      departureDateTime = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), hours, minutes, 0);
+    } else {
+      const parsed = new Date(travelDateStr);
+      if (!isNaN(parsed.getTime())) {
+        parsed.setHours(hours, minutes, 0, 0);
+        departureDateTime = parsed;
+      }
+    }
+  } catch {
+    departureDateTime = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  }
+
+  const diffMs = departureDateTime.getTime() - now.getTime();
+  const hoursRemaining = diffMs / (1000 * 60 * 60);
+
+  if (diffMs <= 0) {
+    return {
+      canCancel: false,
+      refundPercentage: 0,
+      refundAmount: 0,
+      reason: 'Bus has already departed. Cancellation is not permitted.',
+      hoursRemaining: 0,
+      departureDateTime,
+      isPast: true,
+      statusBadge: 'Departed (Non-Cancellable)',
+    };
+  }
+
+  if (hoursRemaining >= 1.0) {
+    const formattedHours = hoursRemaining >= 24 
+      ? `${Math.floor(hoursRemaining / 24)}d ${Math.floor(hoursRemaining % 24)}h` 
+      : `${Math.floor(hoursRemaining)}h ${Math.floor((hoursRemaining % 1) * 60)}m`;
+    return {
+      canCancel: true,
+      refundPercentage: 100,
+      refundAmount: totalFare,
+      reason: `Cancellation is eligible (${formattedHours} remaining before departure). 100% full refund of ₹${totalFare.toLocaleString('en-IN')} will be credited within a 24-hour cycle.`,
+      hoursRemaining,
+      departureDateTime,
+      isPast: false,
+      statusBadge: 'Eligible for 100% Refund',
+    };
+  } else {
+    const minsLeft = Math.max(0, Math.floor(hoursRemaining * 60));
+    return {
+      canCancel: false,
+      refundPercentage: 0,
+      refundAmount: 0,
+      reason: `Cancellation closed (${minsLeft} mins left to departure). As per GNB policy, cancellations are accepted strictly up to 1 hour before departure.`,
+      hoursRemaining,
+      departureDateTime,
+      isPast: false,
+      statusBadge: 'Within 1 Hour (Non-Cancellable)',
+    };
+  }
+}
+
 export const TRAVEL_AGENCY_INFO = {
   name: 'GNB Unique Travels',
   tagline: 'Raichur ⇄ Bangalore Premium 2+1 AC Sleeper Express',
@@ -755,6 +859,10 @@ export const FREQUENT_QUESTIONS = [
   {
     q: 'What are the intermediate stops on the route?',
     a: 'The bus travels via Mantralayam Circle (23:00 / 05:45), Yemmiganur Bypass (23:45 / 05:00), and Adoni Junction (00:30 / 04:15).',
+  },
+  {
+    q: 'What is the ticket cancellation and refund policy?',
+    a: 'Tickets cancelled before 1 hour of scheduled departure are accepted with 100% full refund (0% cancellation fee). The full refund amount is credited within a 24-hour cycle to the original payment source (UPI/Bank/Card). Cancellations requested within 1 hour of departure or post-departure are strictly non-refundable and not accepted.',
   },
   {
     q: 'How do I contact the GNB Head Office in Raichur?',

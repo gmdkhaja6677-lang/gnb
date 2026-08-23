@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Booking } from '../types';
 import { 
   Bus, 
@@ -13,9 +13,17 @@ import {
   ShieldCheck, 
   ArrowLeft,
   AlertTriangle,
-  FileText
+  FileText,
+  RotateCcw,
+  XCircle,
+  Info,
+  X
 } from 'lucide-react';
-import { TRAVEL_AGENCY_INFO } from '../data/travelData';
+import { 
+  TRAVEL_AGENCY_INFO, 
+  CANCELLATION_REFUND_POLICY, 
+  evaluateCancellationEligibility 
+} from '../data/travelData';
 
 interface TicketPassProps {
   booking: Booking;
@@ -28,73 +36,136 @@ export const TicketPass: React.FC<TicketPassProps> = ({
   onBookAnother,
   onCancelBooking,
 }) => {
+  const [showCancelModal, setShowCancelModal] = useState(false);
+  const isCancelled = booking.status === 'CANCELLED';
+
+  const eligibility = evaluateCancellationEligibility(
+    booking.travelDate,
+    booking.selectedPickup?.time,
+    booking.totalFare
+  );
+
   const handlePrint = () => {
     window.print();
   };
 
   const handleWhatsAppShare = () => {
-    const message = `*GNB UNIQUE TRAVELS - E-TICKET CONFIRMATION*\nPNR: ${booking.pnr}\nRoute: ${booking.fromCity} ➔ ${booking.toCity}\nDate: ${booking.travelDate}\nBoarding: ${booking.selectedPickup.name} at ${booking.selectedPickup.time}\nDrop: ${booking.selectedDrop.name}\nBerths: ${booking.passengers.map((p) => p.seatNumber).join(', ')}\nHelpline: +91 9441226951`;
+    const message = `*GNB UNIQUE TRAVELS - E-TICKET*\nStatus: ${booking.status}\nPNR: ${booking.pnr}\nRoute: ${booking.fromCity} ➔ ${booking.toCity}\nDate: ${booking.travelDate}\nBoarding: ${booking.selectedPickup.name} at ${booking.selectedPickup.time}\nDrop: ${booking.selectedDrop.name}\nBerths: ${booking.passengers.map((p) => p.seatNumber).join(', ')}\nHelpline: +91 9441226951`;
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+  };
+
+  const handleConfirmCancel = () => {
+    if (onCancelBooking) {
+      onCancelBooking(booking.pnr);
+    }
+    setShowCancelModal(false);
   };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       
-      {/* Confirmation Success Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 print:hidden">
-        <div className="flex items-center space-x-4 text-center sm:text-left">
-          <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner">
-            <CheckCircle2 className="w-8 h-8 text-white" />
+      {/* Top Banner (Confirmed vs Cancelled) */}
+      {!isCancelled ? (
+        <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 print:hidden">
+          <div className="flex items-center space-x-4 text-center sm:text-left">
+            <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner">
+              <CheckCircle2 className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <span className="px-3 py-1 rounded-full bg-emerald-950/40 text-emerald-100 text-xs font-bold uppercase tracking-wider">
+                Booking Confirmed
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-black mt-1">Ticket Confirmed!</h1>
+              <p className="text-xs sm:text-sm text-emerald-100 mt-0.5">
+                Confirmation SMS & E-Ticket sent to <strong className="text-white">{booking.primaryContact.phone}</strong>
+              </p>
+            </div>
           </div>
-          <div>
-            <span className="px-3 py-1 rounded-full bg-emerald-950/40 text-emerald-100 text-xs font-bold uppercase tracking-wider">
-              Booking Confirmed
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-black mt-1">Ticket Confirmed!</h1>
-            <p className="text-xs sm:text-sm text-emerald-100 mt-0.5">
-              Confirmation SMS & E-Ticket sent to <strong className="text-white">{booking.primaryContact.phone}</strong>
-            </p>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm shadow-md hover:bg-slate-100 transition-all flex items-center space-x-1.5 cursor-pointer"
+            >
+              <Printer className="w-4 h-4 text-slate-700" />
+              <span>Print / Save PDF</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleWhatsAppShare}
+              className="px-4 py-2.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm border border-emerald-400/30 transition-all flex items-center space-x-1.5 cursor-pointer"
+            >
+              <Share2 className="w-4 h-4 text-emerald-300" />
+              <span>Share Ticket</span>
+            </button>
           </div>
         </div>
+      ) : (
+        <div className="bg-gradient-to-r from-rose-700 via-red-600 to-amber-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 print:hidden">
+          <div className="flex items-center space-x-4 text-center sm:text-left">
+            <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner">
+              <XCircle className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <span className="px-3 py-1 rounded-full bg-black/30 text-rose-100 text-xs font-bold uppercase tracking-wider">
+                Ticket Cancelled
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-black mt-1">Booking Cancelled</h1>
+              <p className="text-xs sm:text-sm text-rose-100 mt-0.5">
+                Full 100% refund of <strong className="text-white">₹{booking.totalFare.toLocaleString('en-IN')}</strong> will be credited within a <strong>24-hour cycle</strong> to your original payment method ({booking.paymentMethod.toUpperCase()}).
+              </p>
+            </div>
+          </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm shadow-md hover:bg-slate-100 transition-all flex items-center space-x-1.5 cursor-pointer"
-          >
-            <Printer className="w-4 h-4 text-slate-700" />
-            <span>Print / Save PDF</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleWhatsAppShare}
-            className="px-4 py-2.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm border border-emerald-400/30 transition-all flex items-center space-x-1.5 cursor-pointer"
-          >
-            <Share2 className="w-4 h-4 text-emerald-300" />
-            <span>Share Ticket</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm border border-white/30 transition-all flex items-center space-x-1.5 cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              <span>Print Receipt</span>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Boarding Pass Physical Ticket Style Card */}
       <div 
         id="printable-ticket-card"
-        className="bg-white rounded-3xl border-2 border-slate-300 shadow-2xl overflow-hidden print:border-none print:shadow-none"
+        className={`bg-white rounded-3xl border-2 shadow-2xl overflow-hidden print:border-none print:shadow-none relative ${
+          isCancelled ? 'border-rose-300' : 'border-slate-300'
+        }`}
       >
         
+        {/* Cancelled Watermark Stamp */}
+        {isCancelled && (
+          <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-10 overflow-hidden">
+            <div className="border-8 border-rose-600/30 text-rose-600/30 font-black text-6xl sm:text-8xl tracking-widest uppercase rotate-[-20deg] px-8 py-4 rounded-3xl select-none">
+              CANCELLED
+            </div>
+          </div>
+        )}
+
         {/* Ticket Header */}
         <div className="bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-xl bg-cyan-600 flex items-center justify-center text-white font-black shadow-lg">
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white font-black shadow-lg ${
+              isCancelled ? 'bg-rose-600' : 'bg-cyan-600'
+            }`}>
               <Bus className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">GNB UNIQUE TRAVELS</h2>
-                <span className="px-2 py-0.5 rounded bg-cyan-900 text-cyan-300 text-[10px] font-bold uppercase">Official E-Ticket</span>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                  isCancelled ? 'bg-rose-900 text-rose-300' : 'bg-cyan-900 text-cyan-300'
+                }`}>
+                  {isCancelled ? 'Cancelled Ticket' : 'Official E-Ticket'}
+                </span>
               </div>
               <p className="text-xs text-slate-400">Raichur ⇄ Bangalore 2+1 AC Luxury Sleeper Express</p>
             </div>
@@ -177,12 +248,16 @@ export const TicketPass: React.FC<TicketPassProps> = ({
                       <td className="py-3 px-4 font-bold text-slate-900">{p.fullName}</td>
                       <td className="py-3 px-4 text-slate-600">{p.age} yrs • {p.gender.toUpperCase()}</td>
                       <td className="py-3 px-4">
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs font-mono">
+                        <span className={`px-2.5 py-1 rounded-lg font-bold text-xs font-mono ${
+                          isCancelled ? 'bg-slate-100 text-slate-500 line-through' : 'bg-emerald-100 text-emerald-800'
+                        }`}>
                           Berth {p.seatNumber} ({p.seatNumber.startsWith('L') ? 'Lower' : 'Upper'})
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className="text-emerald-600 font-bold">CONFIRMED</span>
+                        <span className={`font-bold ${isCancelled ? 'text-rose-600' : 'text-emerald-600'}`}>
+                          {booking.status}
+                        </span>
                       </td>
                     </tr>
                   ))}
@@ -197,11 +272,13 @@ export const TicketPass: React.FC<TicketPassProps> = ({
             {/* QR Code */}
             <div className="md:col-span-4 flex items-center space-x-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
               <div className="w-16 h-16 bg-white p-1 rounded-xl border border-slate-300 shadow-2xs flex items-center justify-center">
-                <QrCode className="w-14 h-14 text-slate-900" />
+                <QrCode className={`w-14 h-14 ${isCancelled ? 'text-slate-400 opacity-40' : 'text-slate-900'}`} />
               </div>
               <div className="text-[11px] text-slate-600">
-                <p className="font-bold text-slate-900">Digital Conductor Scan</p>
-                <p>Present at boarding time</p>
+                <p className="font-bold text-slate-900">
+                  {isCancelled ? 'Cancelled Reference' : 'Digital Conductor Scan'}
+                </p>
+                <p>{isCancelled ? 'Refund 24hr SLA' : 'Present at boarding time'}</p>
                 <p className="font-mono text-slate-400 mt-0.5">{booking.paymentId}</p>
               </div>
             </div>
@@ -209,8 +286,12 @@ export const TicketPass: React.FC<TicketPassProps> = ({
             {/* Payment Breakdown */}
             <div className="md:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 text-white p-4 rounded-2xl">
               <div>
-                <p className="text-[11px] text-slate-400 uppercase">Paid via Razorpay ({booking.paymentMethod.toUpperCase()})</p>
-                <p className="text-2xl font-black text-cyan-400">₹{booking.totalFare.toLocaleString('en-IN')}</p>
+                <p className="text-[11px] text-slate-400 uppercase">
+                  {isCancelled ? '100% Refund (24hr cycle)' : 'Paid via'} Razorpay ({booking.paymentMethod.toUpperCase()})
+                </p>
+                <p className={`text-2xl font-black ${isCancelled ? 'text-rose-400' : 'text-cyan-400'}`}>
+                  ₹{booking.totalFare.toLocaleString('en-IN')}
+                </p>
                 <p className="text-[11px] text-slate-400">Primary Contact: {booking.primaryContact.phone}</p>
               </div>
 
@@ -220,6 +301,30 @@ export const TicketPass: React.FC<TicketPassProps> = ({
               </div>
             </div>
 
+          </div>
+
+          {/* Cancellation Policy Box */}
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-700 space-y-2">
+            <div className="flex items-center space-x-1.5 font-bold text-slate-900">
+              <Info className="w-4 h-4 text-cyan-600" />
+              <span>GNB Unique Travels Cancellation & 24hr Refund Policy:</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-600">
+              <div className="flex items-start space-x-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1 shrink-0" />
+                <div>
+                  <strong className="text-slate-800">Before 1 Hour of Departure:</strong>
+                  <p>100% Full Refund (0% cancellation charges). Credited within a 24-hour cycle.</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                <span className="w-2 h-2 rounded-full bg-rose-500 mt-1 shrink-0" />
+                <div>
+                  <strong className="text-slate-800">Within 1 Hour or Post Departure:</strong>
+                  <p>Cancellations not accepted / strictly non-refundable.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Important Passenger Terms */}
@@ -250,20 +355,104 @@ export const TicketPass: React.FC<TicketPassProps> = ({
           <span>Book Another Ticket</span>
         </button>
 
-        {onCancelBooking && booking.status === 'CONFIRMED' && (
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm(`Are you sure you want to cancel PNR ${booking.pnr}?`)) {
-                onCancelBooking(booking.pnr);
-              }
-            }}
-            className="text-xs text-red-600 hover:text-red-700 font-bold underline cursor-pointer"
-          >
-            Cancel this Booking
-          </button>
+        {onCancelBooking && !isCancelled && (
+          eligibility.canCancel ? (
+            <button
+              type="button"
+              onClick={() => setShowCancelModal(true)}
+              className="px-4 py-2.5 rounded-2xl border border-rose-300 bg-white hover:bg-rose-50 text-xs text-rose-600 hover:text-rose-700 font-bold transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>Cancel this Booking (Full 100% Refund)</span>
+            </button>
+          ) : (
+            <div className="flex items-center space-x-2">
+              <span className="text-[11px] text-slate-500 font-medium">Non-cancellable within 1 hr of departure</span>
+              <button
+                type="button"
+                disabled
+                className="px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-100 text-xs text-slate-400 font-bold cursor-not-allowed flex items-center space-x-1.5 opacity-70"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Cancel Not Available (&lt;1h)</span>
+              </button>
+            </div>
+          )
         )}
       </div>
+
+      {/* Dedicated Cancel Modal for TicketPass */}
+      {showCancelModal && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-200 space-y-5 animate-scale-up text-slate-800">
+            <div className="flex items-center justify-between">
+              <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowCancelModal(false)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-1">
+              <h3 className="text-xl font-bold text-slate-900">Cancel Ticket Booking?</h3>
+              <p className="text-xs text-slate-500">
+                You are cancelling &gt; 1 hr before departure. PNR <strong className="font-mono text-slate-900">{booking.pnr}</strong> is eligible for a full 100% refund.
+              </p>
+            </div>
+
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2.5">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Route:</span>
+                <span className="font-bold text-slate-900">{booking.fromCity} ➔ {booking.toCity}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Travel Date:</span>
+                <span className="font-bold text-slate-900">{booking.travelDate}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Passengers:</span>
+                <span className="font-bold text-slate-900">{booking.passengers.length} Berth(s) ({booking.passengers.map(p => p.seatNumber).join(', ')})</span>
+              </div>
+              <div className="border-t border-slate-200 pt-2 flex justify-between text-emerald-700 font-bold">
+                <span>100% Refund Amount:</span>
+                <span>₹{booking.totalFare.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="flex justify-between text-slate-500 pt-0.5">
+                <span>Refund Settlement Cycle:</span>
+                <span className="font-semibold text-emerald-700">Within 24 Hours</span>
+              </div>
+            </div>
+
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-[11px] text-emerald-900">
+              <p className="font-bold">24-Hour Refund Guarantee:</p>
+              <p className="mt-0.5">Full ₹{booking.totalFare.toLocaleString('en-IN')} will be credited back to your original payment method within a 24-hour cycle.</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowCancelModal(false)}
+                className="py-3 px-4 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer transition-all"
+              >
+                Keep Booking
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmCancel}
+                className="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-md cursor-pointer transition-all flex items-center justify-center space-x-1.5"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Yes, Cancel & Refund</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );
