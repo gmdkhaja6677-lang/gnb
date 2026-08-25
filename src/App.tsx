@@ -5,7 +5,8 @@ import {
   BusTrip, 
   RouteStop, 
   PassengerInfo, 
-  Booking 
+  Booking,
+  SmsNotification
 } from './types';
 import { 
   TRAVEL_AGENCY_INFO, 
@@ -15,6 +16,7 @@ import {
   BLR_TO_RAICHUR_STOPS,
   CITY_OPTIONS
 } from './data/travelData';
+import { triggerBookingSmsNotification, subscribeToSmsNotifications } from './utils/smsService';
 import { Header } from './components/Header';
 import { HeroSearch } from './components/HeroSearch';
 import { SeatLayout } from './components/SeatLayout';
@@ -28,6 +30,7 @@ import { GeminiAssistantModal } from './components/GeminiAssistantModal';
 import { FloatingAiButton } from './components/FloatingAiButton';
 import { RouteMapInfo } from './components/RouteMapInfo';
 import { Footer } from './components/Footer';
+import { SmsNotificationToast } from './components/SmsNotificationToast';
 import { 
   Bus, 
   Clock, 
@@ -41,6 +44,16 @@ import {
 } from 'lucide-react';
 
 export default function App() {
+  // SMS Notification Simulation State
+  const [activeSms, setActiveSms] = useState<SmsNotification | null>(null);
+
+  // Subscribe to SMS notification stream
+  useEffect(() => {
+    const unsubscribe = subscribeToSmsNotifications((sms) => {
+      setActiveSms(sms);
+    });
+    return unsubscribe;
+  }, []);
   // Navigation & Search State
   const [fromCity, setFromCity] = useState<CityId>('raichur');
   const [toCity, setToCity] = useState<CityId>('bangalore');
@@ -119,18 +132,22 @@ export default function App() {
   useEffect(() => {
     const baseSeats = generateInitialSeats(currentTrip.id, travelDate);
     // Mark seats booked by user's confirmed bookings for this trip & date
-    const bookedSeatNumbers = new Set<string>();
+    const bookedSeatMap = new Map<string, 'male' | 'female'>();
     bookings
       .filter((b) => b.tripId === currentTrip.id && b.travelDate === travelDate && b.status === 'CONFIRMED')
       .forEach((b) => {
-        b.passengers.forEach((p) => bookedSeatNumbers.add(p.seatNumber));
+        b.passengers.forEach((p) => {
+          bookedSeatMap.set(p.seatNumber, p.gender === 'female' ? 'female' : 'male');
+        });
       });
 
     const updatedSeats = baseSeats.map((s) => {
-      if (bookedSeatNumbers.has(s.number)) {
+      const bookedGender = bookedSeatMap.get(s.number);
+      if (bookedGender) {
         return {
           ...s,
-          status: 'booked_male' as const,
+          status: bookedGender === 'female' ? ('booked_female' as const) : ('booked_male' as const),
+          genderReserved: bookedGender,
         };
       }
       return s;
@@ -237,6 +254,9 @@ export default function App() {
     setActiveTicket(newBooking);
     showToast(`Booking ${pnr} confirmed successfully!`, 'success');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Mock function: Trigger SMS notification simulation with PNR and travel details
+    triggerBookingSmsNotification(newBooking, 800);
   };
 
   const handleCancelBooking = (pnrToCancel: string) => {
@@ -477,6 +497,12 @@ export default function App() {
 
       {/* Floating Gemini AI Chat Button */}
       <FloatingAiButton onClick={() => setShowAiModal(true)} />
+
+      {/* Simulated SMS Notification Alert */}
+      <SmsNotificationToast
+        sms={activeSms}
+        onDismiss={() => setActiveSms(null)}
+      />
 
       {/* Floating Global Toast Notification */}
       {toastMessage && (

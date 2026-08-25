@@ -17,13 +17,16 @@ import {
   RotateCcw,
   XCircle,
   Info,
-  X
+  X,
+  MessageSquare,
+  Sparkles
 } from 'lucide-react';
 import { 
   TRAVEL_AGENCY_INFO, 
   CANCELLATION_REFUND_POLICY, 
   evaluateCancellationEligibility 
 } from '../data/travelData';
+import { triggerBookingSmsNotification, generateBookingSmsContent } from '../utils/smsService';
 
 interface TicketPassProps {
   booking: Booking;
@@ -37,6 +40,7 @@ export const TicketPass: React.FC<TicketPassProps> = ({
   onCancelBooking,
 }) => {
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [isSendingSms, setIsSendingSms] = useState(false);
   const isCancelled = booking.status === 'CANCELLED';
 
   const eligibility = evaluateCancellationEligibility(
@@ -45,12 +49,78 @@ export const TicketPass: React.FC<TicketPassProps> = ({
     booking.totalFare
   );
 
+  const handleTriggerSms = async () => {
+    setIsSendingSms(true);
+    await triggerBookingSmsNotification(booking, 500);
+    setIsSendingSms(false);
+  };
+
   const handlePrint = () => {
-    window.print();
+    // If inside an iframe (like AI Studio preview), standard window.print() might be sandboxed or ignored
+    try {
+      window.print();
+    } catch {
+      // Fallback
+    }
+
+    // Also provide dedicated printable popup window fallback
+    const printCard = document.getElementById('printable-ticket-card');
+    if (!printCard) return;
+
+    try {
+      const printWindow = window.open('', '_blank', 'width=850,height=900');
+      if (printWindow) {
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>GNB Unique Travels - E-Ticket (${booking.pnr})</title>
+              <meta charset="utf-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <link rel="preconnect" href="https://fonts.googleapis.com">
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+              <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+              <script src="https://cdn.tailwindcss.com"></script>
+              <style>
+                body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; color: #0f172a; padding: 20px; }
+                @media print {
+                  body { padding: 0; }
+                  .no-print { display: none !important; }
+                  #ticket-container { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+                }
+              </style>
+            </head>
+            <body>
+              <div class="no-print mb-4 flex items-center justify-between bg-slate-900 text-white p-4 rounded-xl">
+                <div>
+                  <h3 class="font-bold text-sm">GNB Official E-Ticket Pass</h3>
+                  <p class="text-xs text-slate-300">Click the button below to print or save as PDF.</p>
+                </div>
+                <button onclick="window.print()" style="background:#06b6d4;color:#ffffff;font-weight:bold;padding:8px 18px;border-radius:10px;cursor:pointer;border:none;">
+                  🖨️ Print Now / Save PDF
+                </button>
+              </div>
+              <div id="ticket-container" class="max-w-3xl mx-auto">
+                ${printCard.innerHTML}
+              </div>
+              <script>
+                setTimeout(() => {
+                  window.focus();
+                  window.print();
+                }, 600);
+              </script>
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+      }
+    } catch {
+      // Ignored if popup blocked
+    }
   };
 
   const handleWhatsAppShare = () => {
-    const message = `*GNB UNIQUE TRAVELS - E-TICKET*\nStatus: ${booking.status}\nPNR: ${booking.pnr}\nRoute: ${booking.fromCity} ➔ ${booking.toCity}\nDate: ${booking.travelDate}\nBoarding: ${booking.selectedPickup.name} at ${booking.selectedPickup.time}\nDrop: ${booking.selectedDrop.name}\nBerths: ${booking.passengers.map((p) => p.seatNumber).join(', ')}\nHelpline: +91 9441226951`;
+    const message = `*GNB UNIQUE TRAVELS - E-TICKET*\nWebsite: https://www.gnbbus.in\nStatus: ${booking.status}\nPNR: ${booking.pnr}\nRoute: ${booking.fromCity} ➔ ${booking.toCity}\nDate: ${booking.travelDate}\nBoarding: ${booking.selectedPickup.name} at ${booking.selectedPickup.time}\nDrop: ${booking.selectedDrop.name}\nBerths: ${booking.passengers.map((p) => p.seatNumber).join(', ')}\nHelpline: +91 9441226951`;
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -84,6 +154,17 @@ export const TicketPass: React.FC<TicketPassProps> = ({
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleTriggerSms}
+              disabled={isSendingSms}
+              className="px-4 py-2.5 rounded-xl bg-cyan-900/60 hover:bg-cyan-950 text-white font-bold text-xs sm:text-sm border border-cyan-400/40 transition-all flex items-center space-x-1.5 cursor-pointer shadow-sm"
+              title="Simulate sending SMS notification with PNR & travel details"
+            >
+              <MessageSquare className="w-4 h-4 text-cyan-300" />
+              <span>{isSendingSms ? 'Sending SMS...' : '📱 Simulate SMS Alert'}</span>
+            </button>
+
             <button
               type="button"
               onClick={handlePrint}

@@ -22,7 +22,7 @@ export const OperatorManifestModal: React.FC<OperatorManifestModalProps> = ({
   const busBookings = bookings.filter((b) => b.tripId === selectedBusId && b.status === 'CONFIRMED');
 
   const totalPassengersBooked = busBookings.reduce((sum, b) => sum + b.passengers.length, 0);
-  const occupancyPercentage = Math.round(((14 + totalPassengersBooked) / 36) * 100);
+  const occupancyPercentage = Math.round((totalPassengersBooked / 36) * 100);
 
   const handlePrint = () => {
     window.print();
@@ -93,7 +93,7 @@ export const OperatorManifestModal: React.FC<OperatorManifestModalProps> = ({
               Departure: <strong className="text-slate-900">{currentBus.departureTime}</strong>
             </div>
             <div className="text-cyan-800 bg-cyan-50 px-3 py-1 rounded-lg border border-cyan-200">
-              Estimated Occupancy: <strong>{occupancyPercentage}%</strong> (36 Berths)
+              Booked Berths: <strong>{totalPassengersBooked} / 36</strong> ({36 - totalPassengersBooked} Available)
             </div>
           </div>
         </div>
@@ -104,18 +104,24 @@ export const OperatorManifestModal: React.FC<OperatorManifestModalProps> = ({
           {/* Pickup Point Summary Cards */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-              BOARDING POINT COUNTS (TODAY'S 9:00 PM TRIP)
+              BOARDING POINT PASSENGER SUMMARY
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {currentBus.pickupStops.map((stop, i) => (
-                <div key={stop.id} className="p-3 bg-slate-50 border border-slate-200 rounded-2xl">
-                  <p className="text-[11px] font-bold text-slate-500">{stop.time}</p>
-                  <p className="text-xs font-bold text-slate-900 truncate mt-0.5">{stop.name}</p>
-                  <p className="text-[11px] text-cyan-700 font-semibold mt-1">
-                    {i === 0 ? '8 Passengers' : i === 1 ? '5 Passengers' : i === 2 ? '4 Passengers' : '3 Passengers'}
-                  </p>
-                </div>
-              ))}
+              {currentBus.pickupStops.map((stop) => {
+                const stopCount = busBookings
+                  .filter((b) => b.selectedPickup.id === stop.id)
+                  .reduce((sum, b) => sum + b.passengers.length, 0);
+
+                return (
+                  <div key={stop.id} className="p-3 bg-slate-50 border border-slate-200 rounded-2xl">
+                    <p className="text-[11px] font-bold text-slate-500">{stop.time}</p>
+                    <p className="text-xs font-bold text-slate-900 truncate mt-0.5">{stop.name}</p>
+                    <p className="text-[11px] text-cyan-700 font-semibold mt-1">
+                      {stopCount} Passenger{stopCount === 1 ? '' : 's'}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -125,54 +131,43 @@ export const OperatorManifestModal: React.FC<OperatorManifestModalProps> = ({
               PASSENGER BERTH ALLOCATION LIST
             </h4>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-2xl">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                  <tr>
-                    <th className="py-2.5 px-4">Berth</th>
-                    <th className="py-2.5 px-4">Passenger Name</th>
-                    <th className="py-2.5 px-4">Gender/Age</th>
-                    <th className="py-2.5 px-4">Pickup Point</th>
-                    <th className="py-2.5 px-4">Dropping Point</th>
-                    <th className="py-2.5 px-4">Contact Phone</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {/* Dynamic booked passengers from state */}
-                  {busBookings.flatMap((b) =>
-                    b.passengers.map((p) => (
-                      <tr key={`${b.pnr}-${p.seatId}`} className="bg-cyan-50/50 font-medium">
-                        <td className="py-2.5 px-4 font-mono font-bold text-cyan-800">{p.seatNumber}</td>
-                        <td className="py-2.5 px-4 font-bold text-slate-900">{p.fullName}</td>
-                        <td className="py-2.5 px-4 text-slate-600">{p.gender} / {p.age}</td>
-                        <td className="py-2.5 px-4 text-slate-700">{b.selectedPickup.name}</td>
-                        <td className="py-2.5 px-4 text-slate-700">{b.selectedDrop.name}</td>
-                        <td className="py-2.5 px-4 font-mono text-slate-800">{b.primaryContact.phone}</td>
-                      </tr>
-                    ))
-                  )}
-
-                  {/* Seeded confirmed passengers for full realistic manifest */}
-                  {[
-                    { berth: 'L1', name: 'Ramesh Patil', ga: 'Male / 42', pick: 'Raichur Head Office', drop: 'Tin Factory', ph: '9845112340' },
-                    { berth: 'L2', name: 'Sunitha Rao', ga: 'Female / 36', pick: 'Mantralayam Circle', drop: 'Marathahalli', ph: '9448123981' },
-                    { berth: 'L3', name: 'Nagaraj G', ga: 'Male / 29', pick: 'Yemmiganur Bypass', drop: 'Electronic City', ph: '9740112948' },
-                    { berth: 'L8', name: 'Lakshmi Devi', ga: 'Female / 52', pick: 'Adoni Junction', drop: 'Esteem Mall Hebbal', ph: '9441226951' },
-                    { berth: 'U2', name: 'Venkatesh K', ga: 'Male / 31', pick: 'Raichur Head Office', drop: 'Marathahalli', ph: '9148293812' },
-                    { berth: 'U3', name: 'Deepak Sharma', ga: 'Male / 28', pick: 'Mantralayam Circle', drop: 'Tin Factory', ph: '9880123765' },
-                  ].map((row) => (
-                    <tr key={row.berth} className="hover:bg-slate-50 font-medium">
-                      <td className="py-2.5 px-4 font-mono font-bold text-slate-800">{row.berth}</td>
-                      <td className="py-2.5 px-4 font-bold text-slate-900">{row.name}</td>
-                      <td className="py-2.5 px-4 text-slate-600">{row.ga}</td>
-                      <td className="py-2.5 px-4 text-slate-700">{row.pick}</td>
-                      <td className="py-2.5 px-4 text-slate-700">{row.drop}</td>
-                      <td className="py-2.5 px-4 font-mono text-slate-600">{row.ph}</td>
+            {busBookings.length === 0 ? (
+              <div className="p-8 text-center bg-slate-50 border border-dashed border-slate-200 rounded-2xl space-y-2">
+                <p className="text-sm font-bold text-slate-700">All 36 Berths Available</p>
+                <p className="text-xs text-slate-500">No passengers have booked berths for this bus yet. Berths booked by customers will appear here in real-time.</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto border border-slate-200 rounded-2xl">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <tr>
+                      <th className="py-2.5 px-4">Berth</th>
+                      <th className="py-2.5 px-4">Passenger Name</th>
+                      <th className="py-2.5 px-4">Gender/Age</th>
+                      <th className="py-2.5 px-4">Pickup Point</th>
+                      <th className="py-2.5 px-4">Dropping Point</th>
+                      <th className="py-2.5 px-4">Contact Phone</th>
+                      <th className="py-2.5 px-4">PNR</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {busBookings.flatMap((b) =>
+                      b.passengers.map((p) => (
+                        <tr key={`${b.pnr}-${p.seatId}`} className="bg-white hover:bg-slate-50 font-medium">
+                          <td className="py-2.5 px-4 font-mono font-bold text-cyan-800">{p.seatNumber}</td>
+                          <td className="py-2.5 px-4 font-bold text-slate-900">{p.fullName}</td>
+                          <td className="py-2.5 px-4 text-slate-600">{p.gender} / {p.age} yrs</td>
+                          <td className="py-2.5 px-4 text-slate-700">{b.selectedPickup.name}</td>
+                          <td className="py-2.5 px-4 text-slate-700">{b.selectedDrop.name}</td>
+                          <td className="py-2.5 px-4 font-mono text-slate-800">{b.primaryContact.phone}</td>
+                          <td className="py-2.5 px-4 font-mono text-xs text-slate-500">{b.pnr}</td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
 
         </div>

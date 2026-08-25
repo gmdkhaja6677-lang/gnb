@@ -93,3 +93,14 @@ export interface ChatMessage {
   timestamp: string;
   suggestions?: string[];
 }
+
+export interface SmsNotification {
+  id: string;
+  pnr: string;
+  senderHeader: string; // e.g. 'VM-GNBBUS' / 'VK-GNBTRAVELS'
+  recipientPhone: string;
+  recipientName: string;
+  message: string;
+  sentAt: string;
+  status: 'DELIVERED' | 'SENT';
+}

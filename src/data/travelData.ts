@@ -110,7 +110,9 @@ export const TRAVEL_AGENCY_INFO = {
   officeAddress: 'GNB Unique Travels, Near Ambedkar Circle, Station Road, Raichur - 584101, Karnataka',
   contactNumber: '9441226951',
   whatsappNumber: '919441226951',
-  email: 'bookings@gnbuniquetravels.com',
+  email: 'bookings@gnbbus.in',
+  website: 'https://www.gnbbus.in',
+  domain: 'gnbbus.in',
   emergencyHelpline: '+91 9441226951',
   operatingHours: '6:00 AM - 11:30 PM (Daily)',
   dailyBusesCount: 2,
@@ -630,40 +632,8 @@ export const BLR_TO_RAICHUR_STOPS: { pickups: RouteStop[]; drops: RouteStop[] } 
   ],
 };
 
-// Generates 36 Berths for 2+1 AC Sleeper (18 Lower + 18 Upper)
+// Generates 36 Berths for 2+1 AC Sleeper (18 Lower + 18 Upper) - All 100% available by default
 export function generateInitialSeats(busId: string, date: string): Seat[] {
-  // Pre-seed some booked seats based on date/busId for realistic RedBus experience
-  const isWeekend = new Date(date).getDay() === 0 || new Date(date).getDay() === 6;
-  const bookedSampleSet = new Set<string>();
-  
-  if (busId.includes('01')) {
-    bookedSampleSet.add('L1');
-    bookedSampleSet.add('L2');
-    bookedSampleSet.add('L3');
-    bookedSampleSet.add('L8');
-    bookedSampleSet.add('L9');
-    bookedSampleSet.add('U2');
-    bookedSampleSet.add('U3');
-    bookedSampleSet.add('U8');
-    bookedSampleSet.add('U9');
-    if (isWeekend) {
-      bookedSampleSet.add('L11');
-      bookedSampleSet.add('L12');
-      bookedSampleSet.add('U11');
-    }
-  } else {
-    bookedSampleSet.add('L2');
-    bookedSampleSet.add('L3');
-    bookedSampleSet.add('L5');
-    bookedSampleSet.add('L6');
-    bookedSampleSet.add('U5');
-    bookedSampleSet.add('U6');
-    bookedSampleSet.add('U14');
-    bookedSampleSet.add('U15');
-  }
-
-  const femaleReservedSet = new Set(['L8', 'U8', 'L14', 'U5']);
-
   const seats: Seat[] = [];
   const rows = 6;
 
@@ -672,8 +642,6 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
   for (let r = 1; r <= rows; r++) {
     // Left single berth
     const sId = `L${lowerCounter}`;
-    const isBooked = bookedSampleSet.has(sId);
-    const isFemale = femaleReservedSet.has(sId);
     seats.push({
       id: sId,
       number: sId,
@@ -682,15 +650,13 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
       col: 1,
       position: 'single_left',
       price: 1200,
-      status: isBooked ? (isFemale ? 'booked_female' : 'booked_male') : 'available',
-      genderReserved: isFemale ? 'female' : 'none',
+      status: 'available',
+      genderReserved: 'none',
     });
     lowerCounter++;
 
     // Right double berth (Aisle)
     const aisleId = `L${lowerCounter}`;
-    const isAisleBooked = bookedSampleSet.has(aisleId);
-    const isAisleFemale = femaleReservedSet.has(aisleId);
     seats.push({
       id: aisleId,
       number: aisleId,
@@ -699,15 +665,13 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
       col: 2,
       position: 'double_right_aisle',
       price: 1200,
-      status: isAisleBooked ? (isAisleFemale ? 'booked_female' : 'booked_male') : 'available',
-      genderReserved: isAisleFemale ? 'female' : 'none',
+      status: 'available',
+      genderReserved: 'none',
     });
     lowerCounter++;
 
     // Right double berth (Window)
     const winId = `L${lowerCounter}`;
-    const isWinBooked = bookedSampleSet.has(winId);
-    const isWinFemale = femaleReservedSet.has(winId);
     seats.push({
       id: winId,
       number: winId,
@@ -716,8 +680,8 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
       col: 3,
       position: 'double_right_window',
       price: 1200,
-      status: isWinBooked ? (isWinFemale ? 'booked_female' : 'booked_male') : 'available',
-      genderReserved: isWinFemale ? 'female' : 'none',
+      status: 'available',
+      genderReserved: 'none',
     });
     lowerCounter++;
   }
@@ -727,8 +691,6 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
   for (let r = 1; r <= rows; r++) {
     // Left single berth
     const sId = `U${upperCounter}`;
-    const isBooked = bookedSampleSet.has(sId);
-    const isFemale = femaleReservedSet.has(sId);
     seats.push({
       id: sId,
       number: sId,
@@ -737,15 +699,13 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
       col: 1,
       position: 'single_left',
       price: 1200,
-      status: isBooked ? (isFemale ? 'booked_female' : 'booked_male') : 'available',
-      genderReserved: isFemale ? 'female' : 'none',
+      status: 'available',
+      genderReserved: 'none',
     });
     upperCounter++;
 
     // Right double berth (Aisle)
     const aisleId = `U${upperCounter}`;
-    const isAisleBooked = bookedSampleSet.has(aisleId);
-    const isAisleFemale = femaleReservedSet.has(aisleId);
     seats.push({
       id: aisleId,
       number: aisleId,
@@ -754,15 +714,13 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
       col: 2,
       position: 'double_right_aisle',
       price: 1200,
-      status: isAisleBooked ? (isAisleFemale ? 'booked_female' : 'booked_male') : 'available',
-      genderReserved: isAisleFemale ? 'female' : 'none',
+      status: 'available',
+      genderReserved: 'none',
     });
     upperCounter++;
 
     // Right double berth (Window)
     const winId = `U${upperCounter}`;
-    const isWinBooked = bookedSampleSet.has(winId);
-    const isWinFemale = femaleReservedSet.has(winId);
     seats.push({
       id: winId,
       number: winId,
@@ -771,8 +729,8 @@ export function generateInitialSeats(busId: string, date: string): Seat[] {
       col: 3,
       position: 'double_right_window',
       price: 1200,
-      status: isWinBooked ? (isWinFemale ? 'booked_female' : 'booked_male') : 'available',
-      genderReserved: isWinFemale ? 'female' : 'none',
+      status: 'available',
+      genderReserved: 'none',
     });
     upperCounter++;
   }
@@ -796,7 +754,7 @@ export const BUS_TRIPS: BusTrip[] = [
     fare: 1200,
     rating: 4.8,
     totalSeats: 36,
-    availableSeatsCount: 22,
+    availableSeatsCount: 36,
     pickupStops: RAICHUR_TO_BLR_STOPS.pickups,
     dropStops: RAICHUR_TO_BLR_STOPS.drops,
     features: [
@@ -824,7 +782,7 @@ export const BUS_TRIPS: BusTrip[] = [
     fare: 1200,
     rating: 4.9,
     totalSeats: 36,
-    availableSeatsCount: 25,
+    availableSeatsCount: 36,
     pickupStops: BLR_TO_RAICHUR_STOPS.pickups,
     dropStops: BLR_TO_RAICHUR_STOPS.drops,
     features: [

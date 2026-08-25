@@ -14,13 +14,15 @@ import {
   RotateCcw,
   ShieldAlert,
   Info,
-  Check
+  Check,
+  MessageSquare
 } from 'lucide-react';
 import { 
   TRAVEL_AGENCY_INFO, 
   CANCELLATION_REFUND_POLICY, 
   evaluateCancellationEligibility 
 } from '../data/travelData';
+import { triggerBookingSmsNotification } from '../utils/smsService';
 
 interface ManageBookingModalProps {
   isOpen: boolean;
@@ -251,6 +253,18 @@ export const ManageBookingModal: React.FC<ManageBookingModalProps> = ({
                     </span>
 
                     <div className="flex items-center space-x-2">
+                      {isConfirmed && (
+                        <button
+                          type="button"
+                          onClick={() => triggerBookingSmsNotification(booking, 300)}
+                          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-cyan-50 text-slate-700 hover:text-cyan-700 text-xs font-bold border border-slate-200 hover:border-cyan-300 transition-all cursor-pointer flex items-center space-x-1"
+                          title="Simulate SMS Alert"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-cyan-600" />
+                          <span>SMS Alert</span>
+                        </button>
+                      )}
+
                       <button
                         type="button"
                         onClick={() => {

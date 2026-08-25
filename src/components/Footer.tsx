@@ -130,8 +130,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAiAssistant, onOpenManageB
 
         {/* Bottom copyright */}
         <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} GNB Unique Travels. All rights reserved. Registered bus operator in Raichur, Karnataka.</p>
+          <p>© {new Date().getFullYear()} GNB Unique Travels (gnbbus.in). All rights reserved. Registered bus operator in Raichur, Karnataka.</p>
           <div className="flex items-center space-x-4">
+            <a href="https://www.gnbbus.in" className="hover:text-cyan-400 font-mono text-slate-400">
+              www.gnbbus.in
+            </a>
+            <span>•</span>
             <button onClick={onOpenAiAssistant} className="hover:text-cyan-400 cursor-pointer">
               Gemini AI Concierge
             </button>
