@@ -1,17 +1,764 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GNB Unique Travels | Raichur ⇄ Bangalore Luxury Sleeper Bus Booking</title>
-    <meta name="description" content="Book online bus tickets for GNB Unique Travels. Daily 2+1 AC Luxury Sleeper buses from Raichur to Bangalore via Mantralayam, Yemmiganur, and Adoni with ₹1200 berth fare and Razorpay payment." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-slate-900 text-slate-100 font-sans antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GNB Unique Travels | Volvo Sleeper Bus, Scania, Force Urbania &amp; Mantralayam Tours - gnbbus.in</title>
+  <meta name="description" content="Explore Mantralayam & South India with GNB Unique Travels (gnbbus.in). Book Volvo Multi-Axle Sleeper Bus, Scania Luxury Bus, SML Mini Bus, Force Urbania, Tempo Traveller & Innova Crysta. Flat 15% OFF on Direct Booking: 9441226951." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF9F5;
+      color: #1F2937;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .text-forest { color: #163C2B; }
+    .text-gold { color: #8A6A24; }
+    .border-gold { border-color: #D49B27; }
 
+    .btn-wa-glow {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      color: #166534;
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.24), 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #BBF7D0;
+    }
+    .btn-wa-glow:hover {
+      background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.34);
+    }
+    .btn-white-pill {
+      background: #FFFFFF;
+      color: #111827;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+      border: 1px solid #F1F5F9;
+    }
+    .btn-white-pill:hover {
+      background: #F8FAFC;
+    }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid #EAE6DC;
+      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.04);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-18px) rotate(1.5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(1.5deg); }
+      50% { transform: translateY(16px) rotate(-1.5deg); }
+    }
+    .animate-float-slow { animation: floatSlow 9s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 11s ease-in-out infinite; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-emerald-950">
+
+  <!-- Minimalist Top Navigation -->
+  <header class="sticky top-0 z-50 bg-[#FAF9F5]/95 backdrop-blur border-b border-[#EAE6DC]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-[#163C2B] text-amber-300 flex items-center justify-center font-serif-display font-bold text-sm border border-[#D49B27]">
+          GNB
+        </div>
+        <div>
+          <div class="font-serif-display font-bold text-[#163C2B] text-base leading-none">GNB Unique Travels</div>
+          <div class="text-[11px] font-semibold text-[#8A6A24] mt-0.5">Travel with Trust... • gnbbus.in</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+        <a href="#book" class="hover:text-[#163C2B] transition">Book Ride</a>
+        <a href="#services" class="hover:text-[#163C2B] transition">Services</a>
+        <a href="#packages" class="hover:text-[#163C2B] transition">Packages</a>
+        <a href="#fleet" class="hover:text-[#163C2B] transition">Our Fleet</a>
+        <a href="#routes" class="hover:text-[#163C2B] transition">Routes</a>
+        <a href="#contact" class="hover:text-[#163C2B] transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-block text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-full">
+          Flat 15% OFF Direct
+        </span>
+        <a href="https://wa.me/919441226951" target="_blank" rel="noopener" class="btn-wa-glow text-xs font-bold px-3.5 py-2 rounded-full transition">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (with Floating Mantralayam Sri Raghavendra Swamy Temple Photos) -->
+  <section id="home" class="relative overflow-hidden py-16 sm:py-24">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="animate-float-slow absolute -top-6 -right-10 sm:top-6 sm:right-8 w-56 h-40 sm:w-80 sm:h-52 rounded-3xl overflow-hidden opacity-20 border-2 border-[#D49B27]/40 shadow-xl">
+        <img src="temple.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="animate-float-reverse hidden md:block absolute bottom-6 right-16 w-40 h-52 rounded-3xl overflow-hidden opacity-20 border-2 border-[#D49B27]/40 shadow-xl">
+        <img src="brindavana.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="animate-float-reverse hidden lg:block absolute top-10 left-8 w-36 h-44 rounded-3xl overflow-hidden opacity-15 border border-[#D49B27]/30 shadow-lg">
+        <img src="swamiji.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#FAF9F5] via-[#FAF9F5]/85 to-[#FAF9F5]/45"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold mb-3">
+        ✵ TRAVEL WITH TRUST • FLAT 15% OFF ON DIRECT BOOKING
+      </div>
+      <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-forest leading-tight">
+        Explore Mantralayam &amp; Beyond <br class="hidden sm:inline" />with GNB Unique Travels
+      </h1>
+      <p class="text-sm sm:text-base font-semibold text-gold mt-3">
+        Volvo Multi-Axle Sleeper, Scania Coaches, SML Mini Bus, Force Urbania, Tempo Traveller &amp; Innova Crysta
+      </p>
+      <p class="text-slate-600 text-sm sm:text-base max-w-xl mt-4 leading-relaxed">
+        Safe, Comfortable &amp; Memorable Journey across Mantralayam, Raichur, Bengaluru, Hyderabad, and all of South India. Book directly with us and enjoy <strong>Flat 15% OFF</strong> with professional drivers and clean vehicles.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 mt-7">
+        <a href="tel:9441226951" class="btn-white-pill px-6 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 transition">
+          <span>📞</span>
+          <span>Call Us (9441226951)</span>
+        </a>
+        <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20would%20like%20to%20book%20with%20Flat%2015%25%20OFF%20on%20direct%20booking." target="_blank" rel="noopener"
+           class="btn-wa-glow px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center gap-2 transition">
+          <span>WhatsApp Us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BOOK YOUR RIDE ON WHATSAPP -->
+  <section id="book" class="py-10 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto text-center mb-8">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✺ BOOK A BUS OR CAB</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Book Your Ride on WhatsApp</h2>
+      <p class="text-slate-600 text-sm mt-2">Enter your trip details below and get <strong>Flat 15% OFF</strong> on direct booking via WhatsApp (9441226951).</p>
+    </div>
+
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-[0_14px_40px_rgba(15,23,42,0.08)] border border-[#EAE6DC] border-t-4 border-t-[#D49B27] p-6 sm:p-8">
+      <form id="bookingForm" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">From</label>
+            <input type="text" id="fromCity" required placeholder="e.g. Mantralayam / Raichur" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">To</label>
+            <input type="text" id="toCity" required placeholder="e.g. Bengaluru / Hyderabad / Tirupati" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Depart date</label>
+            <input type="date" id="departDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pickup time</label>
+            <input type="text" id="pickupTime" value="10:00 AM" placeholder="e.g. 10:00 AM or 09:30 PM" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="sm:w-1/2 sm:pr-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Passengers</label>
+          <input type="number" id="passengers" min="1" placeholder="e.g. 7, 17, or 45" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Return date (optional)</label>
+            <input type="date" id="returnDate" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Vehicle preference / Note (optional)</label>
+            <input type="text" id="vehicleNote" placeholder="e.g. Volvo Sleeper, Scania, SML, Urbania, TT, Crysta" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full btn-wa-glow font-bold text-sm py-3.5 rounded-full transition">
+            Book on WhatsApp (Flat 15% OFF • 9441226951)
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. OUR SERVICES -->
+  <section id="services" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ OUR SERVICES</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Premium Travel Services</h2>
+      <p class="text-slate-600 text-sm mt-2">Tourist Vehicles Available — tailored for families, devotees, weddings, and corporate groups.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🚌</div>
+        <div class="font-semibold text-sm text-slate-900">Volvo Multi-Axle Sleeper Buses</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🚍</div>
+        <div class="font-semibold text-sm text-slate-900">Scania &amp; Luxury Bus Rental</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🚐</div>
+        <div class="font-semibold text-sm text-slate-900">Force Urbania Rental</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🚙</div>
+        <div class="font-semibold text-sm text-slate-900">Tempo Traveller (TT) Rental</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🚘</div>
+        <div class="font-semibold text-sm text-slate-900">Innova Crysta &amp; All Cars</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🛕</div>
+        <div class="font-semibold text-sm text-slate-900">Mantralayam Temple Taxi</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">🏞️</div>
+        <div class="font-semibold text-sm text-slate-900">Tourist &amp; Family Packages</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">✈️</div>
+        <div class="font-semibold text-sm text-slate-900">Airport Pickup &amp; Drop</div>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center hover:border-[#D49B27] transition">
+        <div class="text-2xl mb-3">💍</div>
+        <div class="font-semibold text-sm text-slate-900">Wedding &amp; Group Charters</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY CHOOSE US -->
+  <section class="py-14 px-4 sm:px-6 max-w-3xl mx-auto">
+    <div class="text-center mb-8">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ WHY CHOOSE US</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Why Choose GNB Unique Travels</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Flat 15% OFF on Direct Booking</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Professional &amp; Experienced Drivers</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Clean, Sanitized Volvo, Scania &amp; Luxury Vehicles</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> 24×7 Customer Support (9441226951)</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Affordable Prices &amp; No Hidden Charges</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Dedicated Raichur &amp; Mantralayam Offices</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Customized Temple &amp; Family Tour Packages</div>
+      <div class="card-soft rounded-xl px-5 py-3.5 text-sm font-medium text-slate-800 flex items-center gap-3"><span class="text-gold font-bold">✓</span> Instant WhatsApp Booking</div>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS -->
+  <section class="py-14 px-4 sm:px-6 max-w-3xl mx-auto text-center">
+    <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ HOW IT WORKS</div>
+    <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2 mb-10">Book in 4 Simple Steps</h2>
+
+    <div class="grid grid-cols-2 gap-y-10 gap-x-6">
+      <div>
+        <div class="font-serif-display text-2xl font-bold text-gold mb-1">1</div>
+        <div class="font-semibold text-sm text-slate-900">Book on WhatsApp</div>
+      </div>
+      <div>
+        <div class="font-serif-display text-2xl font-bold text-gold mb-1">2</div>
+        <div class="font-semibold text-sm text-slate-900">Driver Assigned</div>
+      </div>
+      <div>
+        <div class="font-serif-display text-2xl font-bold text-gold mb-1">3</div>
+        <div class="font-semibold text-sm text-slate-900">Enjoy Your Journey</div>
+      </div>
+      <div>
+        <div class="font-serif-display text-2xl font-bold text-gold mb-1">4</div>
+        <div class="font-semibold text-sm text-slate-900">Safe Drop</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. POPULAR TOUR PACKAGES -->
+  <section id="packages" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ TOUR PACKAGES</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Popular Mantralayam &amp; Tour Packages</h2>
+      <p class="text-slate-600 text-sm mt-2">Handcrafted itineraries — fully customizable to your dates and budget.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-amber-950 overflow-hidden">
+            <img src="temple.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Mantralayam Sri Raghavendra Swamy Temple" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <div class="text-[11px] font-bold tracking-wider uppercase text-amber-600">★ 1–2 DAYS</div>
+            <h3 class="font-serif-display text-xl font-bold text-forest mt-1">Mantralayam Sri Raghavendra Swamy</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Places: Raghavendra Swamy Mutt, Tungabhadra River, Panchamukhi Anjaneya, Bichali</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 flex items-center justify-between">
+          <a href="#book" class="font-serif-display font-bold text-base text-forest hover:underline">Get Quote</a>
+          <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Mantralayam%20Sri%20Raghavendra%20Swamy%20Package%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-xs font-semibold px-5 py-2 rounded-full">Book Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-amber-950 overflow-hidden">
+            <img src="brindavana.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Sri Raghavendra Swamy Brindavana Darshan" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-5">
+            <div class="text-[11px] font-bold tracking-wider uppercase text-amber-600">★ 2 DAYS</div>
+            <h3 class="font-serif-display text-xl font-bold text-forest mt-1">Mantralayam – Raichur – Bichali</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Places: Brindavana Darshan, Navabrundavana, Hampi / Anegundi temple circuit</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 flex items-center justify-between">
+          <a href="#book" class="font-serif-display font-bold text-base text-forest hover:underline">Get Quote</a>
+          <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Mantralayam-Raichur-Bichali%20Package%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-xs font-semibold px-5 py-2 rounded-full">Book Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-blue-950 overflow-hidden">
+            <img src="swamiji.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Tirupati & Srisailam Pilgrimage Package" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-5">
+            <div class="text-[11px] font-bold tracking-wider uppercase text-amber-600">★ 3 DAYS</div>
+            <h3 class="font-serif-display text-xl font-bold text-forest mt-1">Tirupati &amp; Srisailam Yatra</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Places: Tirumala Balaji, Padmavathi Temple, Srisailam Mallikarjuna, Mahanandi</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 flex items-center justify-between">
+          <a href="#book" class="font-serif-display font-bold text-base text-forest hover:underline">Get Quote</a>
+          <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Tirupati%20%26%20Srisailam%20Yatra%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-xs font-semibold px-5 py-2 rounded-full">Book Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-blue-950 overflow-hidden">
+            <img src="banner.jpg" alt="Custom Family & Group Holiday Packages" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <div class="text-[11px] font-bold tracking-wider uppercase text-amber-600">★ CUSTOM</div>
+            <h3 class="font-serif-display text-xl font-bold text-forest mt-1">Hampi, Goa, Coorg &amp; Family Tours</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Places: Custom Karnataka, Andhra, Telangana &amp; South India family &amp; wedding tours</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 flex items-center justify-between">
+          <a href="#book" class="font-serif-display font-bold text-base text-forest hover:underline">Get Quote</a>
+          <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20a%20Custom%20Family%20Tour%20Package%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-xs font-semibold px-5 py-2 rounded-full">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR FLEET (Using Your 6 Real Uploaded Vehicle Photos) -->
+  <section id="fleet" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ OUR FLEET</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Travel in Comfort &amp; Style</h2>
+      <p class="text-slate-600 text-sm mt-2">Well-maintained vehicles, serviced and cleaned before every trip.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-white overflow-hidden flex items-center justify-center border-b border-slate-100">
+            <img src="volvo-sleeper.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Volvo Multi-Axle AC Sleeper Bus" class="w-full h-full object-contain p-2" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">Volvo Multi-Axle Sleeper Bus</h3>
+            <p class="text-xs text-slate-500 mt-1">30 / 36 AC Sleeper Berths • Air Suspension</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 grid grid-cols-2 gap-3">
+          <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Volvo%20Multi-Axle%20Sleeper%20Bus%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-center py-2.5 rounded-full text-xs font-semibold">WhatsApp</a>
+          <a href="tel:9441226951" class="btn-white-pill text-center py-2.5 rounded-full text-xs font-semibold">Call Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-slate-100 overflow-hidden border-b border-slate-100">
+            <img src="scania-bus.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Scania Luxury AC Bus" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">Scania Luxury Coach</h3>
+            <p class="text-xs text-slate-500 mt-1">45 / 49 Seater AC Pushback Luxury Bus</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 grid grid-cols-2 gap-3">
+          <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Scania%20Luxury%20Bus%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-center py-2.5 rounded-full text-xs font-semibold">WhatsApp</a>
+          <a href="tel:9441226951" class="btn-white-pill text-center py-2.5 rounded-full text-xs font-semibold">Call Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-white overflow-hidden flex items-center justify-center border-b border-slate-100">
+            <img src="sml-bus.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="SML Luxury Mini Bus" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">SML Executive Mini Bus</h3>
+            <p class="text-xs text-slate-500 mt-1">22 / 29 / 32 Seater AC &amp; Non-AC Bus</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 grid grid-cols-2 gap-3">
+          <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20SML%20Mini%20Bus%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-center py-2.5 rounded-full text-xs font-semibold">WhatsApp</a>
+          <a href="tel:9441226951" class="btn-white-pill text-center py-2.5 rounded-full text-xs font-semibold">Call Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-slate-100 overflow-hidden border-b border-slate-100">
+            <img src="force-urbania.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Force Urbania Luxury Van" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">Force Urbania</h3>
+            <p class="text-xs text-slate-500 mt-1">12 / 17 Seater Luxury VIP Van</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 grid grid-cols-2 gap-3">
+          <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Force%20Urbania%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-center py-2.5 rounded-full text-xs font-semibold">WhatsApp</a>
+          <a href="tel:9441226951" class="btn-white-pill text-center py-2.5 rounded-full text-xs font-semibold">Call Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-slate-100 overflow-hidden border-b border-slate-100">
+            <img src="tempo-traveller.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Force Tempo Traveller (TT)" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">Tempo Traveller (TT)</h3>
+            <p class="text-xs text-slate-500 mt-1">12 / 17 / 26 Seater AC Pushback</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 grid grid-cols-2 gap-3">
+          <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Tempo%20Traveller%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-center py-2.5 rounded-full text-xs font-semibold">WhatsApp</a>
+          <a href="tel:9441226951" class="btn-white-pill text-center py-2.5 rounded-full text-xs font-semibold">Call Now</a>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-52 bg-white overflow-hidden flex items-center justify-center border-b border-slate-100">
+            <img src="innova-crysta.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Toyota Innova Crysta" class="w-full h-full object-contain p-3" />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">Toyota Innova Crysta &amp; Cars</h3>
+            <p class="text-xs text-slate-500 mt-1">6–7 Seater SUV • Sedans (Dzire / Etios) Available</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 grid grid-cols-2 gap-3">
+          <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20Innova%20Crysta%20/%20Car%20(15%25%20OFF)." target="_blank" rel="noopener" class="btn-wa-glow text-center py-2.5 rounded-full text-xs font-semibold">WhatsApp</a>
+          <a href="tel:9441226951" class="btn-white-pill text-center py-2.5 rounded-full text-xs font-semibold">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HAPPY CUSTOMERS -->
+  <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ HAPPY CUSTOMERS</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">What Our Customers Say</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="card-soft rounded-2xl p-6">
+        <div class="text-amber-500 text-xs mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed">"Booked the Volvo Sleeper Bus for our Mantralayam family trip. Clean berths, punctual timing, and got the 15% direct booking discount on WhatsApp."</p>
+        <div class="flex items-center gap-3 mt-4">
+          <div class="w-8 h-8 rounded-full bg-emerald-50 text-forest font-bold text-xs flex items-center justify-center">R</div>
+          <div>
+            <div class="font-bold text-xs text-slate-900">Raghavendra Rao</div>
+            <div class="text-[11px] text-slate-500">Bengaluru</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl p-6">
+        <div class="text-amber-500 text-xs mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed">"Booked the Force Urbania from Raichur to Tirupati for 12 family members. Very spacious, smooth ride, and courteous driver throughout."</p>
+        <div class="flex items-center gap-3 mt-4">
+          <div class="w-8 h-8 rounded-full bg-emerald-50 text-forest font-bold text-xs flex items-center justify-center">S</div>
+          <div>
+            <div class="font-bold text-xs text-slate-900">Srinivas Kulkarni</div>
+            <div class="text-[11px] text-slate-500">Raichur</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl p-6">
+        <div class="text-amber-500 text-xs mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed">"Mantralayam local darshan and Panchamukhi trip was arranged seamlessly in their Innova Crysta. Transparent pricing with no hidden charges."</p>
+        <div class="flex items-center gap-3 mt-4">
+          <div class="w-8 h-8 rounded-full bg-emerald-50 text-forest font-bold text-xs flex items-center justify-center">L</div>
+          <div>
+            <div class="font-bold text-xs text-slate-900">Lakshmi Narayana</div>
+            <div class="text-[11px] text-slate-500">Hyderabad</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl p-6">
+        <div class="text-amber-500 text-xs mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600 leading-relaxed">"Hired a Tempo Traveller and Scania luxury bus for a wedding in Raichur. Excellent coordination and clean vehicles from start to finish."</p>
+        <div class="flex items-center gap-3 mt-4">
+          <div class="w-8 h-8 rounded-full bg-emerald-50 text-forest font-bold text-xs flex items-center justify-center">A</div>
+          <div>
+            <div class="font-bold text-xs text-slate-900">Anitha Reddy</div>
+            <div class="text-[11px] text-slate-500">Mantralayam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GALLERY -->
+  <section id="gallery" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ GALLERY</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Sacred Mantralayam &amp; Moments from the Road</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="card-soft rounded-2xl overflow-hidden">
+        <img src="temple.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Sri Raghavendra Swamy Mutt Mantralayam" class="w-full h-64 sm:h-80 object-cover" />
+        <div class="px-5 py-3 text-xs font-semibold text-slate-600">Sri Raghavendra Swamy Mutt, Mantralayam</div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="card-soft rounded-2xl overflow-hidden">
+          <img src="brindavana.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Sri Raghavendra Swamy Brindavana" class="w-full h-60 object-cover object-top" />
+          <div class="px-5 py-3 text-xs font-semibold text-slate-600">Sri Raghavendra Swamy Brindavana Darshan</div>
+        </div>
+
+        <div class="card-soft rounded-2xl overflow-hidden">
+          <img src="swamiji.jpg" onerror="this.onerror=null; this.src='banner.jpg';" alt="Sri Subudhendra Teertha Swamiji" class="w-full h-60 object-cover object-top" />
+          <div class="px-5 py-3 text-xs font-semibold text-slate-600">Mantralayam Sri Matha Blessings</div>
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl overflow-hidden border-2 border-[#D49B27]">
+        <img src="banner.jpg" alt="GNB Unique Travels Official Visiting Card" class="w-full h-auto object-cover" />
+        <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-2 bg-white">
+          <span class="text-xs font-semibold text-slate-700">GNB Unique Travels Official Visiting Card (Save &amp; Share)</span>
+          <a href="banner.jpg" download="GNB-Unique-Travels-Card.jpg" class="text-xs font-bold text-forest hover:underline">⬇️ Download Card</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. POPULAR ROUTES -->
+  <section id="routes" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ OUTSTATION &amp; BUS ROUTES</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Mantralayam &amp; Raichur — Popular Routes</h2>
+      <p class="text-slate-600 text-sm mt-2">Tap a route to get an instant fare quote with 15% OFF on WhatsApp.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Mantralayam%20to%20Bengaluru." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Mantralayam ↔ Bengaluru</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Mantralayam%20to%20Hyderabad." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Mantralayam ↔ Hyderabad</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Raichur%20to%20Bengaluru." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Raichur ↔ Bengaluru</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Raichur%20to%20Hyderabad." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Raichur ↔ Hyderabad</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Mantralayam%20to%20Tirupati." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Mantralayam → Tirupati</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Mantralayam%20to%20Srisailam." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Mantralayam → Srisailam</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Raichur%20to%20Mantralayam." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Raichur ↔ Mantralayam</span><span class="text-gold">→</span>
+      </a>
+      <a href="https://wa.me/919441226951?text=Hi%20GNB%20UNIQUE%20TRAVELS,%20please%20share%20fare%20for%20Mantralayam%20to%20Hampi." target="_blank" rel="noopener" class="card-soft rounded-xl px-5 py-4 flex items-center justify-between text-sm font-semibold text-slate-800 hover:border-[#D49B27] transition">
+        <span>Mantralayam → Hampi</span><span class="text-gold">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 11. FAQ ACCORDION -->
+  <section class="py-16 px-4 sm:px-6 max-w-3xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-xs font-bold tracking-[0.16em] uppercase text-gold">✵ FAQ</div>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-forest mt-2">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-3" id="faqList">
+      <div class="card-soft rounded-2xl p-5">
+        <button type="button" class="faq-btn w-full flex items-center justify-between text-left font-bold text-sm text-slate-900">
+          <span>How do I get Flat 15% OFF on Direct Booking?</span>
+          <span class="faq-icon text-lg text-gold">–</span>
+        </button>
+        <div class="faq-body text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+          Book directly through our website form, call us at <strong>9441226951</strong>, or message us on WhatsApp — we confirm your seat or vehicle within minutes with Flat 15% OFF and zero third-party fees.
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl p-5">
+        <button type="button" class="faq-btn w-full flex items-center justify-between text-left font-bold text-sm text-slate-900">
+          <span>Which tourist vehicles are available at GNB Unique Travels?</span>
+          <span class="faq-icon text-lg text-gold">+</span>
+        </button>
+        <div class="faq-body hidden text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+          We offer Volvo Multi-Axle Sleeper Buses, Scania Luxury Coaches, SML Executive Mini Buses, Force Urbania, Tempo Travellers (TT), Toyota Innova Crysta, and all types of Sedan &amp; SUV cars.
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl p-5">
+        <button type="button" class="faq-btn w-full flex items-center justify-between text-left font-bold text-sm text-slate-900">
+          <span>Where are your offices located?</span>
+          <span class="faq-icon text-lg text-gold">+</span>
+        </button>
+        <div class="faq-body hidden text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+          We operate dedicated offices in <strong>Raichur</strong> (9845407404 / 9483444414) and <strong>Mantralayam</strong> (8919793646 / 8919423581), plus our 24/7 central WhatsApp booking desk at <strong>9441226951</strong>.
+        </div>
+      </div>
+
+      <div class="card-soft rounded-2xl p-5">
+        <button type="button" class="faq-btn w-full flex items-center justify-between text-left font-bold text-sm text-slate-900">
+          <span>Can I customize my Mantralayam &amp; family tour package?</span>
+          <span class="faq-icon text-lg text-gold">+</span>
+        </button>
+        <div class="faq-body hidden text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+          Yes! Every pilgrimage and family holiday itinerary can be customized to your travel dates, group size, and preferred vehicle.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. 4-COLUMN FOOTER -->
+  <footer id="contact" class="border-t border-[#EAE6DC] bg-white pt-14 pb-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[#EAE6DC]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-[#163C2B] text-amber-300 flex items-center justify-center font-serif-display font-bold text-xs border border-[#D49B27]">
+            GNB
+          </div>
+          <div>
+            <div class="font-serif-display font-bold text-forest text-base">GNB Unique Travels</div>
+            <div class="text-[11px] font-semibold text-gold">Travel with Trust...</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+          Reliable Volvo Multi-Axle Sleeper, Scania Coaches, SML Mini Bus, Force Urbania, Tempo Traveller, Innova Crysta &amp; Mantralayam Tour Packages with 24/7 support.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold tracking-wider uppercase text-gold mb-3">OUR FLEET</div>
+        <ul class="text-xs text-slate-600 space-y-2.5">
+          <li><a href="#fleet" class="hover:text-forest">Volvo Multi-Axle Sleeper</a></li>
+          <li><a href="#fleet" class="hover:text-forest">Scania Luxury Bus</a></li>
+          <li><a href="#fleet" class="hover:text-forest">SML Executive Mini Bus</a></li>
+          <li><a href="#fleet" class="hover:text-forest">Force Urbania &amp; TT</a></li>
+          <li><a href="#fleet" class="hover:text-forest">Innova Crysta &amp; Cars</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold tracking-wider uppercase text-gold mb-3">BRANCHES &amp; PACKAGES</div>
+        <ul class="text-xs text-slate-600 space-y-2.5">
+          <li><a href="#packages" class="hover:text-forest">Mantralayam Tour Packages</a></li>
+          <li><a href="tel:9845407404" class="hover:text-forest">Raichur: 9845407404 / 9483444414</a></li>
+          <li><a href="tel:8919793646" class="hover:text-forest">Mantralayam: 8919793646 / 8919423581</a></li>
+          <li><a href="#book" class="hover:text-forest">Get 15% OFF Quote</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold tracking-wider uppercase text-gold mb-3">CONTACT &amp; BOOKING</div>
+        <ul class="text-xs text-slate-600 space-y-2.5">
+          <li>📞 <a href="tel:9441226951" class="font-bold text-slate-900 hover:text-forest">+91 94412 26951</a></li>
+          <li>📞 <a href="tel:8885556951" class="hover:text-forest">+91 88855 56951</a></li>
+          <li>🌐 <a href="https://gnbbus.in" class="hover:text-forest">www.gnbbus.in</a></li>
+        </ul>
+        <div class="mt-4">
+          <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20would%20like%20to%20book." target="_blank" rel="noopener" class="btn-wa-glow inline-block text-xs font-semibold px-5 py-2.5 rounded-full">
+            WhatsApp Us 24/7
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+      <div>&copy; <span id="year"></span> GNB Unique Travels (gnbbus.in). All rights reserved.</div>
+      <div>Plan Your Journey... We Take Care of the Rest...</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Pill -->
+  <a href="https://wa.me/919441226951?text=Hello%20GNB%20UNIQUE%20TRAVELS,%20I%20want%20to%20book%20with%2015%25%20OFF." target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-50 btn-wa-glow px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 transition">
+    <span>💬</span>
+    <span>WhatsApp: 9441226951</span>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const departInput = document.getElementById('departDate');
+    const returnInput = document.getElementById('returnDate');
+    const today = new Date().toISOString().split('T')[0];
+    departInput.min = today;
+    departInput.value = today;
+    returnInput.min = today;
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const whatsappNumber = "919441226951";
+      const fromCity = document.getElementById('fromCity').value.trim();
+      const toCity = document.getElementById('toCity').value.trim();
+      const departDate = document.getElementById('departDate').value;
+      const pickupTime = document.getElementById('pickupTime').value.trim();
+      const passengers = document.getElementById('passengers').value.trim() || "Not specified";
+      const returnDate = document.getElementById('returnDate').value || "One-way / Not specified";
+      const vehicleNote = document.getElementById('vehicleNote').value.trim() || "Any suitable vehicle";
+
+      const msg = `Hello *GNB UNIQUE TRAVELS* (gnbbus.in),%0A%0AI want to book (Flat 15% OFF Direct Booking):%0A` +
+        `• *From:* ${fromCity}%0A` +
+        `• *To:* ${toCity}%0A` +
+        `• *Depart Date:* ${departDate}%0A` +
+        `• *Pickup Time:* ${pickupTime}%0A` +
+        `• *Passengers:* ${passengers}%0A` +
+        `• *Return Date:* ${returnDate}%0A` +
+        `• *Vehicle / Note:* ${vehicleNote}`;
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isHidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        icon.textContent = isHidden ? '–' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
